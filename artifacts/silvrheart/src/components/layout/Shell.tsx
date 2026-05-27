@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Heart, Home, Compass, User, Flame, Sun, Moon, Map } from "lucide-react";
+import { Heart, Home, Compass, User, Flame, Sun, Moon, Map, Users, Calendar, Radio, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useHealthCheck } from "@workspace/api-client-react";
 import { useTheme } from "@/hooks/use-theme";
@@ -24,6 +24,10 @@ export function Shell({ children }: { children: ReactNode }) {
           <NavItem href="/feed" icon={<Home size={20} />} label="Feed" />
           <NavItem href="/explore" icon={<Map size={20} />} label="Explore" />
           <NavItem href="/trending" icon={<Flame size={20} />} label="Trending" />
+          <NavItem href="/squads" icon={<Users size={20} />} label="Squads" />
+          <NavItem href="/events" icon={<Calendar size={20} />} label="Events" />
+          <NavItem href="/rooms" icon={<Radio size={20} />} label="Rooms" />
+          <NavItem href="/marketplace" icon={<ShoppingBag size={20} />} label="Marketplace" />
           <NavItem href="/profile/1" icon={<User size={20} />} label="Profile" />
         </nav>
         <div className="p-4 border-t border-border space-y-3">
@@ -65,12 +69,14 @@ export function Shell({ children }: { children: ReactNode }) {
       </main>
 
       {/* Mobile Bottom Nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-border bg-card flex justify-around p-3 z-50">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-border bg-card flex justify-around p-3 z-50 overflow-x-auto no-scrollbar">
         <MobileNavItem href="/discover" icon={<Compass size={22} />} />
         <MobileNavItem href="/matches" icon={<Heart size={22} />} />
         <MobileNavItem href="/feed" icon={<Home size={22} />} />
-        <MobileNavItem href="/explore" icon={<Map size={22} />} />
-        <MobileNavItem href="/trending" icon={<Flame size={22} />} />
+        <MobileNavItem href="/squads" icon={<Users size={22} />} />
+        <MobileNavItem href="/events" icon={<Calendar size={22} />} />
+        <MobileNavItem href="/rooms" icon={<Radio size={22} />} />
+        <MobileNavItem href="/marketplace" icon={<ShoppingBag size={22} />} />
         <MobileNavItem href="/profile/1" icon={<User size={22} />} />
       </nav>
     </div>

@@ -16,6 +16,11 @@ import ProfileDetail from "@/pages/profile";
 import EditProfile from "@/pages/edit-profile";
 import Trending from "@/pages/trending";
 import Explore from "@/pages/explore";
+import Squads from "@/pages/squads";
+import SquadDetail from "@/pages/squad-detail";
+import Events from "@/pages/events";
+import Rooms from "@/pages/rooms";
+import Marketplace from "@/pages/marketplace";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +37,11 @@ function Router() {
         <Route path="/profile/:id" component={ProfileDetail} />
         <Route path="/trending" component={Trending} />
         <Route path="/explore" component={Explore} />
+        <Route path="/squads" component={Squads} />
+        <Route path="/squads/:id" component={SquadDetail} />
+        <Route path="/events" component={Events} />
+        <Route path="/rooms" component={Rooms} />
+        <Route path="/marketplace" component={Marketplace} />
         <Route component={NotFound} />
       </Switch>
     </Shell>

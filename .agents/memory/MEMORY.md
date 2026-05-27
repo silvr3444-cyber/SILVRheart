@@ -1,0 +1,1 @@
+- [Orval codegen index patch](orval-codegen-index-patch.md) — orval always regenerates lib/api-zod/src/index.ts with a stale types barrel; must be patched post-codegen.
