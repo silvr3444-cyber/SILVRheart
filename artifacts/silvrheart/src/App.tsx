@@ -15,6 +15,7 @@ import Feed from "@/pages/feed";
 import ProfileDetail from "@/pages/profile";
 import EditProfile from "@/pages/edit-profile";
 import Trending from "@/pages/trending";
+import Explore from "@/pages/explore";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ function Router() {
         <Route path="/profile/edit" component={EditProfile} />
         <Route path="/profile/:id" component={ProfileDetail} />
         <Route path="/trending" component={Trending} />
+        <Route path="/explore" component={Explore} />
         <Route component={NotFound} />
       </Switch>
     </Shell>

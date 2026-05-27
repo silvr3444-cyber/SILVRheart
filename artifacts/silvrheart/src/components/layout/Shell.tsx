@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Heart, MessageSquare, Home, Compass, User, Flame, Sun, Moon } from "lucide-react";
+import { Heart, Home, Compass, User, Flame, Sun, Moon, Map } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useHealthCheck } from "@workspace/api-client-react";
 import { useTheme } from "@/hooks/use-theme";
@@ -22,6 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <NavItem href="/discover" icon={<Compass size={20} />} label="Discover" />
           <NavItem href="/matches" icon={<Heart size={20} />} label="Matches" />
           <NavItem href="/feed" icon={<Home size={20} />} label="Feed" />
+          <NavItem href="/explore" icon={<Map size={20} />} label="Explore" />
           <NavItem href="/trending" icon={<Flame size={20} />} label="Trending" />
           <NavItem href="/profile/1" icon={<User size={20} />} label="Profile" />
         </nav>
@@ -65,11 +66,12 @@ export function Shell({ children }: { children: ReactNode }) {
 
       {/* Mobile Bottom Nav */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-border bg-card flex justify-around p-3 z-50">
-        <MobileNavItem href="/discover" icon={<Compass size={24} />} />
-        <MobileNavItem href="/matches" icon={<Heart size={24} />} />
-        <MobileNavItem href="/feed" icon={<Home size={24} />} />
-        <MobileNavItem href="/trending" icon={<Flame size={24} />} />
-        <MobileNavItem href="/profile/1" icon={<User size={24} />} />
+        <MobileNavItem href="/discover" icon={<Compass size={22} />} />
+        <MobileNavItem href="/matches" icon={<Heart size={22} />} />
+        <MobileNavItem href="/feed" icon={<Home size={22} />} />
+        <MobileNavItem href="/explore" icon={<Map size={22} />} />
+        <MobileNavItem href="/trending" icon={<Flame size={22} />} />
+        <MobileNavItem href="/profile/1" icon={<User size={22} />} />
       </nav>
     </div>
   );
