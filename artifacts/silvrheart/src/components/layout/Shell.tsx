@@ -1,11 +1,13 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Heart, MessageSquare, Home, Compass, User, Flame, Activity } from "lucide-react";
+import { Heart, MessageSquare, Home, Compass, User, Flame, Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useHealthCheck } from "@workspace/api-client-react";
+import { useTheme } from "@/hooks/use-theme";
 
 export function Shell({ children }: { children: ReactNode }) {
   const { data: health } = useHealthCheck({ query: { refetchInterval: 30000 } });
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="flex h-screen bg-background w-full overflow-hidden">
@@ -23,11 +25,20 @@ export function Shell({ children }: { children: ReactNode }) {
           <NavItem href="/trending" icon={<Flame size={20} />} label="Trending" />
           <NavItem href="/profile/1" icon={<User size={20} />} label="Profile" />
         </nav>
-        <div className="p-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-          <span>Status</span>
-          <div className="flex items-center gap-1.5">
-            <span className={cn("w-2 h-2 rounded-full", health?.status === "ok" ? "bg-green-500" : "bg-muted")} />
-            {health?.status === "ok" ? "Online" : "Connecting..."}
+        <div className="p-4 border-t border-border space-y-3">
+          <button
+            onClick={toggleTheme}
+            className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-muted hover:bg-muted/80 transition-colors text-sm font-medium text-foreground"
+          >
+            <span>{theme === "light" ? "Light mode" : "Dark mode"}</span>
+            {theme === "light" ? <Sun size={16} className="text-primary" /> : <Moon size={16} className="text-primary" />}
+          </button>
+          <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
+            <span>Status</span>
+            <div className="flex items-center gap-1.5">
+              <span className={cn("w-2 h-2 rounded-full", health?.status === "ok" ? "bg-green-500" : "bg-muted")} />
+              {health?.status === "ok" ? "Online" : "Connecting..."}
+            </div>
           </div>
         </div>
       </aside>
@@ -38,7 +49,14 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link href="/" className="font-display text-xl font-bold text-primary">
             SILVRheart
           </Link>
-          <div className="flex items-center gap-1.5 text-xs">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-full bg-muted hover:bg-muted/80 transition-colors text-foreground"
+              aria-label="Toggle theme"
+            >
+              {theme === "light" ? <Sun size={18} className="text-primary" /> : <Moon size={18} className="text-primary" />}
+            </button>
             <span className={cn("w-2 h-2 rounded-full", health?.status === "ok" ? "bg-green-500" : "bg-muted")} />
           </div>
         </div>

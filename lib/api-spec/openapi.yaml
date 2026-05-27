@@ -17,6 +17,8 @@ tags:
     description: Chat messages
   - name: feed
     description: Social feed
+  - name: storage
+    description: Object storage upload and serving endpoints
 
 paths:
   /healthz:
