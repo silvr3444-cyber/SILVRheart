@@ -17,8 +17,14 @@ tags:
     description: Chat messages
   - name: feed
     description: Social feed
-  - name: storage
-    description: Object storage upload and serving endpoints
+  - name: squads
+    description: Squads and group chat
+  - name: events
+    description: Events and ticketing
+  - name: rooms
+    description: Live rooms
+  - name: marketplace
+    description: Marketplace and stores
 
 paths:
   /healthz:
@@ -339,6 +345,449 @@ paths:
               schema:
                 $ref: "#/components/schemas/TrendingFeed"
 
+  # ── Squads ──────────────────────────────────────────
+  /squads:
+    get:
+      operationId: listSquads
+      tags: [squads]
+      summary: List all squads
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Squads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Squad"
+    post:
+      operationId: createSquad
+      tags: [squads]
+      summary: Create a squad
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SquadInput"
+      responses:
+        "201":
+          description: Created squad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Squad"
+
+  /squads/{id}:
+    get:
+      operationId: getSquad
+      tags: [squads]
+      summary: Get squad by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Squad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Squad"
+        "404":
+          description: Not found
+
+  /squads/{id}/join:
+    post:
+      operationId: joinSquad
+      tags: [squads]
+      summary: Join a squad
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinSquadInput"
+      responses:
+        "200":
+          description: Joined squad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Squad"
+
+  /squads/{id}/messages:
+    get:
+      operationId: listSquadMessages
+      tags: [squads]
+      summary: Get squad group chat messages
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Squad messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SquadMessage"
+    post:
+      operationId: sendSquadMessage
+      tags: [squads]
+      summary: Send a message to squad chat
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SquadMessageInput"
+      responses:
+        "201":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SquadMessage"
+
+  # ── Events ──────────────────────────────────────────
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List events
+      parameters:
+        - in: query
+          name: city
+          schema:
+            type: string
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+    post:
+      operationId: createEvent
+      tags: [events]
+      summary: Create an event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventInput"
+      responses:
+        "201":
+          description: Created event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+  /events/{id}:
+    get:
+      operationId: getEvent
+      tags: [events]
+      summary: Get event by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          description: Not found
+
+  /events/{id}/ticket:
+    post:
+      operationId: buyTicket
+      tags: [events]
+      summary: Buy a ticket for an event
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BuyTicketInput"
+      responses:
+        "201":
+          description: Ticket issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+
+  /tickets:
+    get:
+      operationId: listMyTickets
+      tags: [events]
+      summary: List tickets for a profile
+      parameters:
+        - in: query
+          name: profileId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Tickets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ticket"
+
+  # ── Live Rooms ───────────────────────────────────────
+  /rooms:
+    get:
+      operationId: listRooms
+      tags: [rooms]
+      summary: List live rooms
+      parameters:
+        - in: query
+          name: type
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Room"
+    post:
+      operationId: createRoom
+      tags: [rooms]
+      summary: Create a live room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomInput"
+      responses:
+        "201":
+          description: Created room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  /rooms/{id}/join:
+    post:
+      operationId: joinRoom
+      tags: [rooms]
+      summary: Join a live room
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinRoomInput"
+      responses:
+        "200":
+          description: Joined room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  # ── Marketplace ──────────────────────────────────────
+  /stores:
+    get:
+      operationId: listStores
+      tags: [marketplace]
+      summary: List stores
+      responses:
+        "200":
+          description: Stores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Store"
+    post:
+      operationId: createStore
+      tags: [marketplace]
+      summary: Create a store
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StoreInput"
+      responses:
+        "201":
+          description: Created store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Store"
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [marketplace]
+      summary: List products
+      parameters:
+        - in: query
+          name: category
+          schema:
+            type: string
+        - in: query
+          name: storeId
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [marketplace]
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [marketplace]
+      summary: Get product by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /orders:
+    post:
+      operationId: placeOrder
+      tags: [marketplace]
+      summary: Place an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "201":
+          description: Order placed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+    get:
+      operationId: listOrders
+      tags: [marketplace]
+      summary: List orders for a profile
+      parameters:
+        - in: query
+          name: profileId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+
 components:
   schemas:
     HealthStatus:
@@ -577,4 +1026,314 @@ components:
         totalPosts:
           type: integer
         totalProfiles:
+          type: integer
+
+    # ── Squad schemas ──────────────────────────────
+    Squad:
+      type: object
+      required: [id, name, description, leaderId, leader, memberCount, score, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        leaderId:
+          type: integer
+        leader:
+          $ref: "#/components/schemas/Profile"
+        members:
+          type: array
+          items:
+            $ref: "#/components/schemas/Profile"
+        memberCount:
+          type: integer
+        score:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+
+    SquadInput:
+      type: object
+      required: [name, description, leaderId]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        leaderId:
+          type: integer
+
+    JoinSquadInput:
+      type: object
+      required: [profileId]
+      properties:
+        profileId:
+          type: integer
+
+    SquadMessage:
+      type: object
+      required: [id, squadId, senderProfileId, sender, content, createdAt]
+      properties:
+        id:
+          type: integer
+        squadId:
+          type: integer
+        senderProfileId:
+          type: integer
+        sender:
+          $ref: "#/components/schemas/Profile"
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    SquadMessageInput:
+      type: object
+      required: [senderProfileId, content]
+      properties:
+        senderProfileId:
+          type: integer
+        content:
+          type: string
+
+    # ── Event schemas ──────────────────────────────
+    Event:
+      type: object
+      required: [id, name, description, venue, city, date, price, capacity, attendeesCount, imageUrl, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        venue:
+          type: string
+        city:
+          type: string
+        date:
+          type: string
+          format: date-time
+        price:
+          type: number
+        capacity:
+          type: integer
+        attendeesCount:
+          type: integer
+        imageUrl:
+          type: string
+        category:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    EventInput:
+      type: object
+      required: [name, description, venue, city, date, price, capacity, imageUrl]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        venue:
+          type: string
+        city:
+          type: string
+        date:
+          type: string
+          format: date-time
+        price:
+          type: number
+        capacity:
+          type: integer
+        imageUrl:
+          type: string
+        category:
+          type: string
+
+    Ticket:
+      type: object
+      required: [id, eventId, event, profileId, qrCode, createdAt]
+      properties:
+        id:
+          type: integer
+        eventId:
+          type: integer
+        event:
+          $ref: "#/components/schemas/Event"
+        profileId:
+          type: integer
+        qrCode:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    BuyTicketInput:
+      type: object
+      required: [profileId]
+      properties:
+        profileId:
+          type: integer
+
+    # ── Room schemas ───────────────────────────────
+    Room:
+      type: object
+      required: [id, name, type, hostId, host, isLive, participantsCount, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        hostId:
+          type: integer
+        host:
+          $ref: "#/components/schemas/Profile"
+        isLive:
+          type: boolean
+        participantsCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+
+    RoomInput:
+      type: object
+      required: [name, type, hostId]
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        hostId:
+          type: integer
+
+    JoinRoomInput:
+      type: object
+      required: [profileId]
+      properties:
+        profileId:
+          type: integer
+
+    # ── Marketplace schemas ───────────────────────
+    Store:
+      type: object
+      required: [id, name, description, city, imageUrl, ownerId, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        city:
+          type: string
+        imageUrl:
+          type: string
+        ownerId:
+          type: integer
+        productCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+
+    StoreInput:
+      type: object
+      required: [name, description, city, imageUrl, ownerId]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        city:
+          type: string
+        imageUrl:
+          type: string
+        ownerId:
+          type: integer
+
+    Product:
+      type: object
+      required: [id, name, description, price, category, imageUrl, storeId, store, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        imageUrl:
+          type: string
+        storeId:
+          type: integer
+        store:
+          $ref: "#/components/schemas/Store"
+        inStock:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    ProductInput:
+      type: object
+      required: [name, description, price, category, imageUrl, storeId]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        imageUrl:
+          type: string
+        storeId:
+          type: integer
+        inStock:
+          type: boolean
+
+    Order:
+      type: object
+      required: [id, profileId, productId, product, quantity, totalPrice, status, createdAt]
+      properties:
+        id:
+          type: integer
+        profileId:
+          type: integer
+        productId:
+          type: integer
+        product:
+          $ref: "#/components/schemas/Product"
+        quantity:
+          type: integer
+        totalPrice:
+          type: number
+        status:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    OrderInput:
+      type: object
+      required: [profileId, productId, quantity]
+      properties:
+        profileId:
+          type: integer
+        productId:
+          type: integer
+        quantity:
           type: integer

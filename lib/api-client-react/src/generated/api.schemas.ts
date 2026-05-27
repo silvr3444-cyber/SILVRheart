@@ -135,6 +135,162 @@ export interface TrendingFeed {
   totalProfiles: number;
 }
 
+export interface Squad {
+  id: number;
+  name: string;
+  description: string;
+  leaderId: number;
+  leader: Profile;
+  members?: Profile[];
+  memberCount: number;
+  score: number;
+  createdAt: string;
+}
+
+export interface SquadInput {
+  name: string;
+  description: string;
+  leaderId: number;
+}
+
+export interface JoinSquadInput {
+  profileId: number;
+}
+
+export interface SquadMessage {
+  id: number;
+  squadId: number;
+  senderProfileId: number;
+  sender: Profile;
+  content: string;
+  createdAt: string;
+}
+
+export interface SquadMessageInput {
+  senderProfileId: number;
+  content: string;
+}
+
+export interface Event {
+  id: number;
+  name: string;
+  description: string;
+  venue: string;
+  city: string;
+  date: string;
+  price: number;
+  capacity: number;
+  attendeesCount: number;
+  imageUrl: string;
+  category?: string;
+  createdAt: string;
+}
+
+export interface EventInput {
+  name: string;
+  description: string;
+  venue: string;
+  city: string;
+  date: string;
+  price: number;
+  capacity: number;
+  imageUrl: string;
+  category?: string;
+}
+
+export interface Ticket {
+  id: number;
+  eventId: number;
+  event: Event;
+  profileId: number;
+  qrCode: string;
+  createdAt: string;
+}
+
+export interface BuyTicketInput {
+  profileId: number;
+}
+
+export interface Room {
+  id: number;
+  name: string;
+  type: string;
+  hostId: number;
+  host: Profile;
+  isLive: boolean;
+  participantsCount: number;
+  createdAt: string;
+}
+
+export interface RoomInput {
+  name: string;
+  type: string;
+  hostId: number;
+}
+
+export interface JoinRoomInput {
+  profileId: number;
+}
+
+export interface Store {
+  id: number;
+  name: string;
+  description: string;
+  city: string;
+  imageUrl: string;
+  ownerId: number;
+  productCount?: number;
+  createdAt: string;
+}
+
+export interface StoreInput {
+  name: string;
+  description: string;
+  city: string;
+  imageUrl: string;
+  ownerId: number;
+}
+
+export interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  imageUrl: string;
+  storeId: number;
+  store: Store;
+  inStock?: boolean;
+  createdAt: string;
+}
+
+export interface ProductInput {
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  imageUrl: string;
+  storeId: number;
+  inStock?: boolean;
+}
+
+export interface Order {
+  id: number;
+  profileId: number;
+  productId: number;
+  product: Product;
+  quantity: number;
+  totalPrice: number;
+  status: string;
+  createdAt: string;
+}
+
+export interface OrderInput {
+  profileId: number;
+  productId: number;
+  quantity: number;
+}
+
 export type ListProfilesParams = {
 mood?: string;
 city?: string;
@@ -157,5 +313,36 @@ matchId: number;
 export type ListPostsParams = {
 limit?: number;
 offset?: number;
+};
+
+export type ListSquadsParams = {
+limit?: number;
+};
+
+export type ListSquadMessagesParams = {
+limit?: number;
+};
+
+export type ListEventsParams = {
+city?: string;
+limit?: number;
+};
+
+export type ListMyTicketsParams = {
+profileId: number;
+};
+
+export type ListRoomsParams = {
+type?: string;
+};
+
+export type ListProductsParams = {
+category?: string;
+storeId?: number;
+limit?: number;
+};
+
+export type ListOrdersParams = {
+profileId: number;
 };
 

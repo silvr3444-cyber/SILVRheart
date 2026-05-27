@@ -3,3 +3,7 @@ export * from "./likes";
 export * from "./matches";
 export * from "./messages";
 export * from "./posts";
+export * from "./squads";
+export * from "./events";
+export * from "./rooms";
+export * from "./marketplace";

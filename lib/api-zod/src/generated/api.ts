@@ -382,3 +382,535 @@ export const GetTrendingFeedResponse = zod.object({
 })
 
 
+/**
+ * @summary List all squads
+ */
+export const listSquadsQueryLimitDefault = 20;
+
+export const ListSquadsQueryParams = zod.object({
+  "limit": zod.coerce.number().default(listSquadsQueryLimitDefault)
+})
+
+export const ListSquadsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "leaderId": zod.number(),
+  "leader": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "members": zod.array(zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+})).optional(),
+  "memberCount": zod.number(),
+  "score": zod.number(),
+  "createdAt": zod.coerce.date()
+})
+export const ListSquadsResponse = zod.array(ListSquadsResponseItem)
+
+
+/**
+ * @summary Create a squad
+ */
+export const CreateSquadBody = zod.object({
+  "name": zod.string(),
+  "description": zod.string(),
+  "leaderId": zod.number()
+})
+
+
+/**
+ * @summary Get squad by ID
+ */
+export const GetSquadParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetSquadResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "leaderId": zod.number(),
+  "leader": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "members": zod.array(zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+})).optional(),
+  "memberCount": zod.number(),
+  "score": zod.number(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Join a squad
+ */
+export const JoinSquadParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const JoinSquadBody = zod.object({
+  "profileId": zod.number()
+})
+
+export const JoinSquadResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "leaderId": zod.number(),
+  "leader": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "members": zod.array(zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+})).optional(),
+  "memberCount": zod.number(),
+  "score": zod.number(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Get squad group chat messages
+ */
+export const ListSquadMessagesParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const listSquadMessagesQueryLimitDefault = 50;
+
+export const ListSquadMessagesQueryParams = zod.object({
+  "limit": zod.coerce.number().default(listSquadMessagesQueryLimitDefault)
+})
+
+export const ListSquadMessagesResponseItem = zod.object({
+  "id": zod.number(),
+  "squadId": zod.number(),
+  "senderProfileId": zod.number(),
+  "sender": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "content": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+export const ListSquadMessagesResponse = zod.array(ListSquadMessagesResponseItem)
+
+
+/**
+ * @summary Send a message to squad chat
+ */
+export const SendSquadMessageParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const SendSquadMessageBody = zod.object({
+  "senderProfileId": zod.number(),
+  "content": zod.string()
+})
+
+
+/**
+ * @summary List events
+ */
+export const listEventsQueryLimitDefault = 20;
+
+export const ListEventsQueryParams = zod.object({
+  "city": zod.coerce.string().optional(),
+  "limit": zod.coerce.number().default(listEventsQueryLimitDefault)
+})
+
+export const ListEventsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "venue": zod.string(),
+  "city": zod.string(),
+  "date": zod.coerce.date(),
+  "price": zod.number(),
+  "capacity": zod.number(),
+  "attendeesCount": zod.number(),
+  "imageUrl": zod.string(),
+  "category": zod.string().optional(),
+  "createdAt": zod.coerce.date()
+})
+export const ListEventsResponse = zod.array(ListEventsResponseItem)
+
+
+/**
+ * @summary Create an event
+ */
+export const CreateEventBody = zod.object({
+  "name": zod.string(),
+  "description": zod.string(),
+  "venue": zod.string(),
+  "city": zod.string(),
+  "date": zod.coerce.date(),
+  "price": zod.number(),
+  "capacity": zod.number(),
+  "imageUrl": zod.string(),
+  "category": zod.string().optional()
+})
+
+
+/**
+ * @summary Get event by ID
+ */
+export const GetEventParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetEventResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "venue": zod.string(),
+  "city": zod.string(),
+  "date": zod.coerce.date(),
+  "price": zod.number(),
+  "capacity": zod.number(),
+  "attendeesCount": zod.number(),
+  "imageUrl": zod.string(),
+  "category": zod.string().optional(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Buy a ticket for an event
+ */
+export const BuyTicketParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const BuyTicketBody = zod.object({
+  "profileId": zod.number()
+})
+
+
+/**
+ * @summary List tickets for a profile
+ */
+export const ListMyTicketsQueryParams = zod.object({
+  "profileId": zod.coerce.number()
+})
+
+export const ListMyTicketsResponseItem = zod.object({
+  "id": zod.number(),
+  "eventId": zod.number(),
+  "event": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "venue": zod.string(),
+  "city": zod.string(),
+  "date": zod.coerce.date(),
+  "price": zod.number(),
+  "capacity": zod.number(),
+  "attendeesCount": zod.number(),
+  "imageUrl": zod.string(),
+  "category": zod.string().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "profileId": zod.number(),
+  "qrCode": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+export const ListMyTicketsResponse = zod.array(ListMyTicketsResponseItem)
+
+
+/**
+ * @summary List live rooms
+ */
+export const ListRoomsQueryParams = zod.object({
+  "type": zod.coerce.string().optional()
+})
+
+export const ListRoomsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "type": zod.string(),
+  "hostId": zod.number(),
+  "host": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "isLive": zod.boolean(),
+  "participantsCount": zod.number(),
+  "createdAt": zod.coerce.date()
+})
+export const ListRoomsResponse = zod.array(ListRoomsResponseItem)
+
+
+/**
+ * @summary Create a live room
+ */
+export const CreateRoomBody = zod.object({
+  "name": zod.string(),
+  "type": zod.string(),
+  "hostId": zod.number()
+})
+
+
+/**
+ * @summary Join a live room
+ */
+export const JoinRoomParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const JoinRoomBody = zod.object({
+  "profileId": zod.number()
+})
+
+export const JoinRoomResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "type": zod.string(),
+  "hostId": zod.number(),
+  "host": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "age": zod.number(),
+  "city": zod.string(),
+  "mood": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string(),
+  "hobbies": zod.array(zod.string()),
+  "isOnline": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "isLive": zod.boolean(),
+  "participantsCount": zod.number(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary List stores
+ */
+export const ListStoresResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "city": zod.string(),
+  "imageUrl": zod.string(),
+  "ownerId": zod.number(),
+  "productCount": zod.number().optional(),
+  "createdAt": zod.coerce.date()
+})
+export const ListStoresResponse = zod.array(ListStoresResponseItem)
+
+
+/**
+ * @summary Create a store
+ */
+export const CreateStoreBody = zod.object({
+  "name": zod.string(),
+  "description": zod.string(),
+  "city": zod.string(),
+  "imageUrl": zod.string(),
+  "ownerId": zod.number()
+})
+
+
+/**
+ * @summary List products
+ */
+export const listProductsQueryLimitDefault = 20;
+
+export const ListProductsQueryParams = zod.object({
+  "category": zod.coerce.string().optional(),
+  "storeId": zod.coerce.number().optional(),
+  "limit": zod.coerce.number().default(listProductsQueryLimitDefault)
+})
+
+export const ListProductsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "imageUrl": zod.string(),
+  "storeId": zod.number(),
+  "store": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "city": zod.string(),
+  "imageUrl": zod.string(),
+  "ownerId": zod.number(),
+  "productCount": zod.number().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "inStock": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+})
+export const ListProductsResponse = zod.array(ListProductsResponseItem)
+
+
+/**
+ * @summary Create a product
+ */
+export const CreateProductBody = zod.object({
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "imageUrl": zod.string(),
+  "storeId": zod.number(),
+  "inStock": zod.boolean().optional()
+})
+
+
+/**
+ * @summary Get product by ID
+ */
+export const GetProductParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetProductResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "imageUrl": zod.string(),
+  "storeId": zod.number(),
+  "store": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "city": zod.string(),
+  "imageUrl": zod.string(),
+  "ownerId": zod.number(),
+  "productCount": zod.number().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "inStock": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Place an order
+ */
+export const PlaceOrderBody = zod.object({
+  "profileId": zod.number(),
+  "productId": zod.number(),
+  "quantity": zod.number()
+})
+
+
+/**
+ * @summary List orders for a profile
+ */
+export const ListOrdersQueryParams = zod.object({
+  "profileId": zod.coerce.number()
+})
+
+export const ListOrdersResponseItem = zod.object({
+  "id": zod.number(),
+  "profileId": zod.number(),
+  "productId": zod.number(),
+  "product": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "imageUrl": zod.string(),
+  "storeId": zod.number(),
+  "store": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "city": zod.string(),
+  "imageUrl": zod.string(),
+  "ownerId": zod.number(),
+  "productCount": zod.number().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "inStock": zod.boolean().optional(),
+  "createdAt": zod.coerce.date()
+}),
+  "quantity": zod.number(),
+  "totalPrice": zod.number(),
+  "status": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+export const ListOrdersResponse = zod.array(ListOrdersResponseItem)
+
+

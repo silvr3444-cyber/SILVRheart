@@ -1,0 +1,321 @@
+// ======================================================
+// SILVRheart FINAL TYPESCRIPT MVP
+// Startup-ready simplified architecture
+// React + Node.js + Supabase style structure
+// ======================================================
+
+// =========================
+// TYPES
+// =========================
+
+type Language = "english" | "swahili" | "sheng" | "somali";
+
+type Mood =
+  | "happy"
+  | "neutral"
+  | "romantic"
+  | "stressed"
+  | "tired";
+
+interface User {
+  id: string;
+  firstName: string;
+  age: number;
+  city: string;
+  language: Language;
+  mood: Mood;
+  hobbies: string[];
+  bio: string;
+  walletBalance: number;
+}
+
+interface MatchResult {
+  userId: string;
+  chemistry: number;
+}
+
+interface Message {
+  from: string;
+  to: string;
+  text: string;
+  createdAt: Date;
+}
+
+interface CityAlert {
+  type: "traffic" | "weather" | "event";
+  message: string;
+}
+
+// =========================
+// VOICE ENGINE
+// =========================
+
+class VoiceEngine {
+  speak(user: User, text: string) {
+    console.log(`[VOICE-${user.language}] ${text}`);
+  }
+}
+
+// =========================
+// GREETING ENGINE
+// =========================
+
+class GreetingEngine {
+  getGreeting(user: User): string {
+    switch (user.language) {
+      case "swahili":
+        return `Karibu ${user.firstName}`;
+      case "sheng":
+        return `Sasa ${user.firstName}`;
+      case "somali":
+        return `Salaan ${user.firstName}`;
+      default:
+        return `Welcome ${user.firstName}`;
+    }
+  }
+}
+
+// =========================
+// MATCHMAKING ENGINE
+// =========================
+
+class MatchmakingEngine {
+  calculateScore(a: User, b: User): number {
+    let score = 0;
+
+    // same city
+    if (a.city === b.city) score += 20;
+
+    // shared hobbies
+    const shared = a.hobbies.filter(h =>
+      b.hobbies.includes(h)
+    ).length;
+
+    score += shared * 15;
+
+    // mood compatibility
+    if (a.mood === b.mood) score += 10;
+
+    // language compatibility
+    if (a.language === b.language) score += 5;
+
+    return Math.min(score, 100);
+  }
+
+  recommend(user: User, users: User[]): MatchResult[] {
+    return users
+      .filter(u => u.id !== user.id)
+      .map(u => ({
+        userId: u.id,
+        chemistry: this.calculateScore(user, u)
+      }))
+      .sort((a, b) => b.chemistry - a.chemistry);
+  }
+}
+
+// =========================
+// CHAT ENGINE
+// =========================
+
+class ChatEngine {
+  messages: Message[] = [];
+
+  sendMessage(from: User, to: User, text: string) {
+    const message: Message = {
+      from: from.id,
+      to: to.id,
+      text,
+      createdAt: new Date()
+    };
+
+    this.messages.push(message);
+
+    console.log(
+      `[CHAT] ${from.firstName} -> ${to.firstName}: ${text}`
+    );
+  }
+
+  getConversation(a: User, b: User): Message[] {
+    return this.messages.filter(
+      m =>
+        (m.from === a.id && m.to === b.id) ||
+        (m.from === b.id && m.to === a.id)
+    );
+  }
+}
+
+// =========================
+// WALLET ENGINE
+// =========================
+
+class WalletEngine {
+  sendMoney(
+    sender: User,
+    receiver: User,
+    amount: number
+  ) {
+    if (sender.walletBalance < amount) {
+      throw new Error("Insufficient balance");
+    }
+
+    sender.walletBalance -= amount;
+    receiver.walletBalance += amount;
+
+    console.log(
+      `${sender.firstName} sent ${amount} to ${receiver.firstName}`
+    );
+  }
+}
+
+// =========================
+// CITY ALERT ENGINE
+// =========================
+
+class CityAlertEngine {
+  getAlerts(user: User): CityAlert[] {
+    return [
+      {
+        type: "traffic",
+        message: `Traffic moderate in ${user.city}`
+      },
+      {
+        type: "weather",
+        message: `Rain expected later today`
+      },
+      {
+        type: "event",
+        message: `Music event happening tonight`
+      }
+    ];
+  }
+}
+
+// =========================
+// HEALTH ENGINE
+// =========================
+
+class HealthEngine {
+  getAdvice(user: User): string {
+    switch (user.mood) {
+      case "stressed":
+        return "Take a short walk and relax.";
+
+      case "tired":
+        return "Hydrate and sleep early tonight.";
+
+      case "romantic":
+        return "Perfect evening for a date.";
+
+      default:
+        return "You are doing great today.";
+    }
+  }
+}
+
+// =========================
+// MAIN SILVRheart APP
+// =========================
+
+class SilvrHeartApp {
+  voice = new VoiceEngine();
+  greeting = new GreetingEngine();
+  matchmaking = new MatchmakingEngine();
+  chat = new ChatEngine();
+  wallet = new WalletEngine();
+  city = new CityAlertEngine();
+  health = new HealthEngine();
+
+  start(user: User) {
+    const greeting = this.greeting.getGreeting(user);
+
+    this.voice.speak(user, greeting);
+
+    console.log(this.health.getAdvice(user));
+
+    const alerts = this.city.getAlerts(user);
+
+    alerts.forEach(alert => {
+      console.log(`[${alert.type.toUpperCase()}] ${alert.message}`);
+    });
+  }
+
+  showMatches(user: User, pool: User[]) {
+    return this.matchmaking.recommend(user, pool);
+  }
+}
+
+// =========================
+// DEMO USERS
+// =========================
+
+const benard: User = {
+  id: "1",
+  firstName: "Benard",
+  age: 22,
+  city: "Nairobi",
+  language: "english",
+  mood: "happy",
+  hobbies: ["gym", "music", "business"],
+  bio: "Focused entrepreneur",
+  walletBalance: 5000
+};
+
+const amina: User = {
+  id: "2",
+  firstName: "Amina",
+  age: 21,
+  city: "Nairobi",
+  language: "swahili",
+  mood: "romantic",
+  hobbies: ["music", "travel", "gym"],
+  bio: "Adventure lover",
+  walletBalance: 3000
+};
+
+const njeri: User = {
+  id: "3",
+  firstName: "Njeri",
+  age: 23,
+  city: "Mombasa",
+  language: "sheng",
+  mood: "happy",
+  hobbies: ["fashion", "music"],
+  bio: "Creative designer",
+  walletBalance: 7000
+};
+
+// =========================
+// RUN APP
+// =========================
+
+const app = new SilvrHeartApp();
+
+app.start(benard);
+
+// show matches
+console.log(
+  "MATCHES:",
+  app.showMatches(benard, [amina, njeri])
+);
+
+// send message
+app.chat.sendMessage(
+  benard,
+  amina,
+  "Hey 👋 nice to meet you"
+);
+
+// send money
+app.wallet.sendMoney(benard, amina, 1000);
+
+console.log("Benard balance:", benard.walletBalance);
+console.log("Amina balance:", amina.walletBalance);
+
+// view conversation
+console.log(
+  app.chat.getConversation(benard, amina)
+);
+
+// ======================================================
+// END
+// ======================================================
