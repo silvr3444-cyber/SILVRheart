@@ -1,22 +1,29 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SILVRheart API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: profiles
+    description: User profiles
+  - name: matching
+    description: Matching and likes
+  - name: messages
+    description: Chat messages
+  - name: feed
+    description: Social feed
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +31,548 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /profiles:
+    get:
+      operationId: listProfiles
+      tags: [profiles]
+      summary: List profiles (discover)
+      parameters:
+        - in: query
+          name: mood
+          schema:
+            type: string
+        - in: query
+          name: city
+          schema:
+            type: string
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Profile"
+    post:
+      operationId: createProfile
+      tags: [profiles]
+      summary: Create a profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileInput"
+      responses:
+        "201":
+          description: Created profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /profiles/{id}:
+    get:
+      operationId: getProfile
+      tags: [profiles]
+      summary: Get a profile by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateProfile
+      tags: [profiles]
+      summary: Update a profile
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /profiles/stats:
+    get:
+      operationId: getProfileStats
+      tags: [profiles]
+      summary: Dashboard stats (matches, likes, messages)
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileStats"
+
+  /likes:
+    post:
+      operationId: likeProfile
+      tags: [matching]
+      summary: Like or pass on a profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LikeInput"
+      responses:
+        "200":
+          description: Like result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LikeResult"
+
+  /matches:
+    get:
+      operationId: listMatches
+      tags: [matching]
+      summary: List matches for a profile
+      parameters:
+        - in: query
+          name: profileId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of matches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Match"
+
+  /matches/{id}/chemistry:
+    get:
+      operationId: getChemistryScore
+      tags: [matching]
+      summary: Get chemistry score for a match
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chemistry score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChemistryScore"
+
+  /messages:
+    get:
+      operationId: listMessages
+      tags: [messages]
+      summary: Get messages for a match
+      parameters:
+        - in: query
+          name: matchId
+          required: true
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Message"
+    post:
+      operationId: sendMessage
+      tags: [messages]
+      summary: Send a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MessageInput"
+      responses:
+        "201":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+
+  /messages/suggestions:
+    get:
+      operationId: getMessageSuggestions
+      tags: [messages]
+      summary: Get AI reply suggestions for a conversation
+      parameters:
+        - in: query
+          name: matchId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageSuggestions"
+
+  /posts:
+    get:
+      operationId: listPosts
+      tags: [feed]
+      summary: Get social feed posts
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+    post:
+      operationId: createPost
+      tags: [feed]
+      summary: Create a post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInput"
+      responses:
+        "201":
+          description: Post created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /posts/{id}/like:
+    post:
+      operationId: likePost
+      tags: [feed]
+      summary: Like a post
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostLikeInput"
+      responses:
+        "200":
+          description: Updated post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /feed/trending:
+    get:
+      operationId: getTrendingFeed
+      tags: [feed]
+      summary: Trending posts and top profiles
+      responses:
+        "200":
+          description: Trending data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrendingFeed"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    Profile:
+      type: object
+      required: [id, name, age, city, mood, bio, photoUrl, hobbies, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        age:
+          type: integer
+        city:
+          type: string
+        mood:
+          type: string
+        bio:
+          type: string
+        photoUrl:
+          type: string
+        hobbies:
+          type: array
+          items:
+            type: string
+        isOnline:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    ProfileInput:
+      type: object
+      required: [name, age, city, mood, bio, photoUrl, hobbies]
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+        city:
+          type: string
+        mood:
+          type: string
+        bio:
+          type: string
+        photoUrl:
+          type: string
+        hobbies:
+          type: array
+          items:
+            type: string
+
+    ProfileUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+        city:
+          type: string
+        mood:
+          type: string
+        bio:
+          type: string
+        photoUrl:
+          type: string
+        hobbies:
+          type: array
+          items:
+            type: string
+        isOnline:
+          type: boolean
+
+    ProfileStats:
+      type: object
+      required: [totalMatches, totalLikes, totalMessages, activeConversations]
+      properties:
+        totalMatches:
+          type: integer
+        totalLikes:
+          type: integer
+        totalMessages:
+          type: integer
+        activeConversations:
+          type: integer
+
+    LikeInput:
+      type: object
+      required: [fromProfileId, toProfileId, action]
+      properties:
+        fromProfileId:
+          type: integer
+        toProfileId:
+          type: integer
+        action:
+          type: string
+          enum: [like, pass]
+
+    LikeResult:
+      type: object
+      required: [isMatch, action]
+      properties:
+        isMatch:
+          type: boolean
+        action:
+          type: string
+        match:
+          $ref: "#/components/schemas/Match"
+
+    Match:
+      type: object
+      required: [id, profileA, profileB, chemistryScore, createdAt]
+      properties:
+        id:
+          type: integer
+        profileA:
+          $ref: "#/components/schemas/Profile"
+        profileB:
+          $ref: "#/components/schemas/Profile"
+        chemistryScore:
+          type: integer
+        lastMessage:
+          type: ["string", "null"]
+        lastMessageAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    ChemistryScore:
+      type: object
+      required: [matchId, chemistry, replyChance, compatibility]
+      properties:
+        matchId:
+          type: integer
+        chemistry:
+          type: integer
+        replyChance:
+          type: integer
+        compatibility:
+          type: string
+
+    Message:
+      type: object
+      required: [id, matchId, senderProfileId, content, createdAt]
+      properties:
+        id:
+          type: integer
+        matchId:
+          type: integer
+        senderProfileId:
+          type: integer
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    MessageInput:
+      type: object
+      required: [matchId, senderProfileId, content]
+      properties:
+        matchId:
+          type: integer
+        senderProfileId:
+          type: integer
+        content:
+          type: string
+
+    MessageSuggestions:
+      type: object
+      required: [suggestions]
+      properties:
+        suggestions:
+          type: array
+          items:
+            type: string
+
+    Post:
+      type: object
+      required: [id, profileId, profile, content, likesCount, createdAt]
+      properties:
+        id:
+          type: integer
+        profileId:
+          type: integer
+        profile:
+          $ref: "#/components/schemas/Profile"
+        content:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        likesCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+
+    PostInput:
+      type: object
+      required: [profileId, content]
+      properties:
+        profileId:
+          type: integer
+        content:
+          type: string
+        imageUrl:
+          type: string
+
+    PostLikeInput:
+      type: object
+      required: [profileId]
+      properties:
+        profileId:
+          type: integer
+
+    TrendingFeed:
+      type: object
+      required: [topPosts, topProfiles, totalPosts, totalProfiles]
+      properties:
+        topPosts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Post"
+        topProfiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Profile"
+        totalPosts:
+          type: integer
+        totalProfiles:
+          type: integer
