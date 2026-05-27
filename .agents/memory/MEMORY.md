@@ -1,1 +1,2 @@
 - [Orval codegen index patch](orval-codegen-index-patch.md) — orval always regenerates lib/api-zod/src/index.ts with a stale types barrel; must be patched post-codegen.
+- [Clerk Auth setup](clerk-auth-setup.md) — Replit-managed Clerk is provisioned; Tailwind v4 requires optimize:false + @layer clerk ordering in index.css.
