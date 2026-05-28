@@ -52,6 +52,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ─── Default: Sunset Orange (light) ─── */
 :root {
   --background: 30 20% 98%;
   --foreground: 20 20% 10%;
@@ -68,11 +69,9 @@
   --popover-foreground: 20 20% 10%;
   --popover-border: 30 15% 90%;
 
-  /* Vibrant Orange/Red */
   --primary: 16 100% 50%;
   --primary-foreground: 0 0% 100%;
 
-  /* Warm Yellow/Gold */
   --secondary: 45 100% 50%;
   --secondary-foreground: 20 20% 10%;
 
@@ -86,22 +85,24 @@
   --destructive-foreground: 0 0% 100%;
 
   --radius: 1rem;
+  --glow: rgba(234, 88, 12, 0);
 }
 
+/* ─── Dark (standard warm dark) ─── */
 .dark {
-  --background: 20 20% 10%;
-  --foreground: 30 20% 98%;
+  --background: 20 20% 8%;
+  --foreground: 30 20% 95%;
 
-  --border: 20 15% 20%;
-  --input: 20 15% 20%;
+  --border: 20 15% 18%;
+  --input: 20 15% 18%;
   --ring: 16 100% 50%;
 
-  --card: 20 15% 15%;
-  --card-foreground: 30 20% 98%;
+  --card: 20 15% 12%;
+  --card-foreground: 30 20% 95%;
   --card-border: 20 15% 20%;
 
-  --popover: 20 15% 15%;
-  --popover-foreground: 30 20% 98%;
+  --popover: 20 15% 12%;
+  --popover-foreground: 30 20% 95%;
   --popover-border: 20 15% 20%;
 
   --primary: 16 100% 50%;
@@ -110,14 +111,172 @@
   --secondary: 45 100% 50%;
   --secondary-foreground: 20 20% 10%;
 
-  --muted: 20 15% 20%;
-  --muted-foreground: 30 10% 65%;
+  --muted: 20 15% 18%;
+  --muted-foreground: 30 10% 60%;
 
-  --accent: 20 15% 20%;
-  --accent-foreground: 30 20% 98%;
+  --accent: 20 15% 18%;
+  --accent-foreground: 30 20% 95%;
 
-  --destructive: 0 62.8% 30.6%;
+  --destructive: 0 62.8% 40%;
   --destructive-foreground: 0 0% 100%;
+  --glow: rgba(234, 88, 12, 0);
+}
+
+/* ─── AMOLED Midnight Black ─── */
+.theme-midnight {
+  --background: 0 0% 2%;
+  --foreground: 0 0% 93%;
+
+  --border: 0 0% 13%;
+  --input: 0 0% 13%;
+  --ring: 16 100% 50%;
+
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 93%;
+  --card-border: 0 0% 13%;
+
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 93%;
+  --popover-border: 0 0% 13%;
+
+  --primary: 16 100% 52%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 45 100% 50%;
+  --secondary-foreground: 20 20% 10%;
+
+  --muted: 0 0% 11%;
+  --muted-foreground: 0 0% 55%;
+
+  --accent: 0 0% 11%;
+  --accent-foreground: 0 0% 93%;
+
+  --destructive: 0 62.8% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --glow: rgba(234, 88, 12, 0.3);
+}
+
+/* ─── Neon Purple ─── */
+.theme-neon {
+  --background: 270 40% 4%;
+  --foreground: 270 20% 95%;
+
+  --border: 270 25% 15%;
+  --input: 270 25% 15%;
+  --ring: 271 81% 65%;
+
+  --card: 270 35% 8%;
+  --card-foreground: 270 20% 95%;
+  --card-border: 270 25% 16%;
+
+  --popover: 270 35% 8%;
+  --popover-foreground: 270 20% 95%;
+  --popover-border: 270 25% 16%;
+
+  --primary: 271 81% 65%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 322 75% 62%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 270 25% 13%;
+  --muted-foreground: 270 15% 55%;
+
+  --accent: 270 25% 13%;
+  --accent-foreground: 270 20% 95%;
+
+  --destructive: 0 62.8% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --glow: rgba(168, 85, 247, 0.45);
+}
+
+/* ─── Ocean Blue ─── */
+.theme-ocean {
+  --background: 215 50% 4%;
+  --foreground: 210 20% 94%;
+
+  --border: 215 30% 14%;
+  --input: 215 30% 14%;
+  --ring: 198 90% 50%;
+
+  --card: 215 45% 8%;
+  --card-foreground: 210 20% 94%;
+  --card-border: 215 30% 15%;
+
+  --popover: 215 45% 8%;
+  --popover-foreground: 210 20% 94%;
+  --popover-border: 215 30% 15%;
+
+  --primary: 198 90% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 174 72% 44%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 215 30% 12%;
+  --muted-foreground: 215 15% 55%;
+
+  --accent: 215 30% 12%;
+  --accent-foreground: 210 20% 94%;
+
+  --destructive: 0 62.8% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --glow: rgba(14, 165, 233, 0.45);
+}
+
+/* ─── Forest Green ─── */
+.theme-forest {
+  --background: 145 40% 4%;
+  --foreground: 140 15% 93%;
+
+  --border: 145 25% 14%;
+  --input: 145 25% 14%;
+  --ring: 142 71% 44%;
+
+  --card: 145 35% 8%;
+  --card-foreground: 140 15% 93%;
+  --card-border: 145 25% 15%;
+
+  --popover: 145 35% 8%;
+  --popover-foreground: 140 15% 93%;
+  --popover-border: 145 25% 15%;
+
+  --primary: 142 71% 44%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 85 65% 48%;
+  --secondary-foreground: 0 0% 10%;
+
+  --muted: 145 25% 12%;
+  --muted-foreground: 145 12% 55%;
+
+  --accent: 145 25% 12%;
+  --accent-foreground: 140 15% 93%;
+
+  --destructive: 0 62.8% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --glow: rgba(34, 197, 94, 0.4);
+}
+
+/* ─── Neon glow utilities for dark themes ─── */
+.theme-midnight .glow-card,
+.theme-neon .glow-card,
+.theme-ocean .glow-card,
+.theme-forest .glow-card {
+  box-shadow: 0 0 0 1px hsl(var(--border)), 0 4px 24px var(--glow);
+}
+
+.theme-neon .glow-btn,
+.theme-ocean .glow-btn,
+.theme-forest .glow-btn {
+  box-shadow: 0 0 16px var(--glow), 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* Neon sidebar accent */
+.theme-neon .nav-active,
+.theme-ocean .nav-active,
+.theme-forest .nav-active {
+  box-shadow: 0 0 12px var(--glow);
 }
 
 @layer base {
@@ -127,6 +286,7 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    transition: background-color 0.4s ease, color 0.3s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
