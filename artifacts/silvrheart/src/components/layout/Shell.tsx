@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { useHealthCheck } from "@workspace/api-client-react";
 import { useTheme } from "@/hooks/use-theme";
 import { ThemePicker } from "@/components/ThemePicker";
+import { TrendingTicker } from "@/components/TrendingTicker";
 import { Show } from "@clerk/react";
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -116,6 +117,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
 
+        <TrendingTicker />
         {children}
       </main>
 
